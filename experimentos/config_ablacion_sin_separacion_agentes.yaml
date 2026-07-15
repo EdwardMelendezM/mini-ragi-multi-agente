@@ -1,0 +1,25 @@
+# Ablacion: Mini-MAGI sin separacion de agentes (RA+EA fusionados).
+# Pregunta PI1/PI2: ¿Aporta valor la separacion razonamiento/empatia?
+
+nombre: Mini-MAGI sin separacion de agentes
+sistema: agente_unico         # usa BaselineAgenteUnico
+modulo: depresion
+
+ra_provider: claude
+ea_provider: claude
+ra_temperatura: 0.4           # intermedio entre RA y EA
+ea_temperatura: 0.4
+seguridad_temperatura: 0.0
+
+componentes:
+  grafo_estructurado: true
+  multi_agente: false         # <-- ablación
+  modulo_seguridad: true
+  acciones:
+    CUMPLE: true
+    NO_CUMPLE: true
+    MAS_DETALLE: true
+    CONTRADICCION: true
+
+directorio_salidas: sesiones/ablacion_agente_unico/
+logging: true

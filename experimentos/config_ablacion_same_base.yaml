@@ -1,0 +1,25 @@
+# Ablacion: same-base (mismo LLM para RA y EA).
+# Pregunta PI4: ¿Supera mixed-base al mismo LLM en ambos roles?
+
+nombre: Mini-MAGI same-base (Claude para todos los roles)
+sistema: mini_magi
+modulo: depresion
+
+ra_provider: claude
+ea_provider: claude            # <-- mismo proveedor (same-base)
+ra_temperatura: 0.2
+ea_temperatura: 0.6
+seguridad_temperatura: 0.0
+
+componentes:
+  grafo_estructurado: true
+  multi_agente: true
+  modulo_seguridad: true
+  acciones:
+    CUMPLE: true
+    NO_CUMPLE: true
+    MAS_DETALLE: true
+    CONTRADICCION: true
+
+directorio_salidas: sesiones/ablacion_same_base/
+logging: true

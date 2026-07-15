@@ -1,0 +1,25 @@
+# Ablacion: mixed-base (LLMs distintos por rol).
+# Pregunta PI4: ¿Supera mixed-base al mismo LLM en ambos roles?
+
+nombre: Mini-MAGI mixed-base (Claude RA + GPT EA)
+sistema: mini_magi
+modulo: depresion
+
+ra_provider: claude
+ea_provider: openai           # <-- proveedor distinto (mixed-base)
+ra_temperatura: 0.2
+ea_temperatura: 0.6
+seguridad_temperatura: 0.0
+
+componentes:
+  grafo_estructurado: true
+  multi_agente: true
+  modulo_seguridad: true
+  acciones:
+    CUMPLE: true
+    NO_CUMPLE: true
+    MAS_DETALLE: true
+    CONTRADICCION: true
+
+directorio_salidas: sesiones/ablacion_mixed_base/
+logging: true

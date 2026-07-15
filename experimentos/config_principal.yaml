@@ -1,0 +1,37 @@
+# Mini-MAGI: configuracion principal del experimento.
+# Doc 03 §3.15 DoD: las 5 variantes de ablación corren desde archivos YAML sin
+# tocar el codigo fuente.
+
+nombre: Mini-MAGI completo (default)
+sistema: mini_magi
+modulo: depresion
+
+# Proveedores de LLM por rol (PI4: mixed-base)
+ra_provider: claude
+ea_provider: claude
+
+# Temperaturas por agente (PI1)
+ra_temperatura: 0.2
+ea_temperatura: 0.6
+seguridad_temperatura: 0.0
+
+# Componentes habilitados (ablaciones)
+componentes:
+  grafo_estructurado: true
+  multi_agente: true          # false -> agente unico (BaselineAgenteUnico)
+  modulo_seguridad: true
+  acciones:
+    CUMPLE: true
+    NO_CUMPLE: true
+    MAS_DETALLE: true         # false -> sin aclaracion proactiva
+    CONTRADICCION: true       # false -> ignora evidencia contradictoria
+
+# Persistencia
+directorio_salidas: sesiones/
+logging: true
+
+# Reproducibilidad
+semilla: 42
+versiones_modelo:
+  claude: claude-sonnet-4-6
+  openai: gpt-4o-2024-08-06

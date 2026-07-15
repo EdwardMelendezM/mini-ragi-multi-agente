@@ -1,0 +1,29 @@
+# Ablacion: Mini-MAGI sin accion MAS_DETALLE (fuerza CUMPLE/NO_CUMPLE).
+# Pregunta: ¿Aporta valor la aclaracion proactiva?
+
+nombre: Mini-MAGI sin MAS_DETALLE
+sistema: mini_magi
+modulo: depresion
+
+ra_provider: claude
+ea_provider: claude
+ra_temperatura: 0.2
+ea_temperatura: 0.6
+seguridad_temperatura: 0.0
+
+componentes:
+  grafo_estructurado: true
+  multi_agente: true
+  modulo_seguridad: true
+  acciones:
+    CUMPLE: true
+    NO_CUMPLE: true
+    MAS_DETALLE: false         # <-- ablación: se fuerza CUMPLE/NO_CUMPLE
+    CONTRADICCION: true
+
+# Politica de remapeo: si el RA emite MAS_DETALLE -> NO_CUMPLE
+# (conservador: nunca asume CUMPLE por defecto).
+remap_mas_detalle_a: NO_CUMPLE
+
+directorio_salidas: sesiones/ablacion_sin_mas_detalle/
+logging: true

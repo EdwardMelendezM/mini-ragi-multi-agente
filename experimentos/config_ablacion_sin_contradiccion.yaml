@@ -1,0 +1,25 @@
+# Ablacion: Mini-MAGI sin deteccion de CONTRADICCION.
+# Pregunta: ¿Importa la gestion de inconsistencias?
+
+nombre: Mini-MAGI sin CONTRADICCION
+sistema: mini_magi
+modulo: depresion
+
+ra_provider: claude
+ea_provider: claude
+ra_temperatura: 0.2
+ea_temperatura: 0.6
+seguridad_temperatura: 0.0
+
+componentes:
+  grafo_estructurado: true
+  multi_agente: true
+  modulo_seguridad: true
+  acciones:
+    CUMPLE: true
+    NO_CUMPLE: true
+    MAS_DETALLE: true
+    CONTRADICCION: false       # <-- ablación
+
+directorio_salidas: sesiones/ablacion_sin_contradiccion/
+logging: true

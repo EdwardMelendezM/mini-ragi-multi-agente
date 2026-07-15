@@ -1,0 +1,25 @@
+# Ablacion: Mini-MAGI sin grafo estructurado (usa RAG textual en su lugar).
+# Pregunta PI1: ¿Importa la estructura del conocimiento?
+
+nombre: Mini-MAGI sin grafo (usa RAG textual)
+sistema: rag_textual          # usa BaselineRAGTextual en vez del orquestador
+modulo: depresion
+
+ra_provider: claude
+ea_provider: claude
+ra_temperatura: 0.2
+ea_temperatura: 0.6
+seguridad_temperatura: 0.0
+
+componentes:
+  grafo_estructurado: false
+  multi_agente: false
+  modulo_seguridad: true
+  acciones:
+    CUMPLE: true
+    NO_CUMPLE: true
+    MAS_DETALLE: true
+    CONTRADICCION: true
+
+directorio_salidas: sesiones/ablacion_sin_grafo/
+logging: true

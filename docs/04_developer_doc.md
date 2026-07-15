@@ -130,7 +130,8 @@ experimentos/              # 7 YAML configs (default + 6 ablations)
 └── config_ablacion_mixed_base.yaml
 
 scripts/
-└── run_experiment.py      # Resolves YAML config and prints parsed settings
+└── (top-level scripts only; the experiment runner lives in
+    src/mini_magi/scripts/run_experiment.py and is invoked as a module)
 ```
 
 ---
@@ -389,7 +390,7 @@ componentes:
 
 **Step 3.** If your ablation needs new logic (e.g. remap rules), add a
 `remap_<origen>_a: <destino>` key and handle it in the experiment runner
-(`scripts/run_experiment.py` once the full battery is implemented).
+(`src/mini_magi/scripts/run_experiment.py` once the full battery is implemented).
 
 **Step 4.** Add the ablation to the comparison table in the thesis
 (`docs/01_direccion_tesis_mini_magi.md` §4) so reviewers know what it tests.
@@ -782,7 +783,7 @@ Read directly by clients (no prefix):
 .venv/bin/mini-magi experimentar --config experimentos/config_<nombre>.yaml
 
 # Experiment runner (currently prints config; full battery in Paso 16/17)
-PYTHONPATH=src .venv/bin/python scripts/run_experiment.py --config experimentos/config_principal.yaml
+PYTHONPATH=src .venv/bin/python -m mini_magi.scripts.run_experiment --config experimentos/config_principal.yaml
 ```
 
 ### 10.3 Key files (cheat sheet)

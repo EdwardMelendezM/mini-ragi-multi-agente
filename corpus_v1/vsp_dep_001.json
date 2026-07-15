@@ -1,0 +1,20 @@
+{
+  "id": "vsp_dep_001",
+  "modulo": "Episodio_Depresivo_Mayor",
+  "vector_criterios": {"DEP_A1": true, "DEP_A2": true, "DEP_A3": false},
+  "ground_truth_diagnostico": "Episodio_Depresivo_Mayor_positivo",
+  "persona": {
+    "edad": 35,
+    "ocupacion": "docente",
+    "contexto_familiar": "vive con pareja",
+    "estresor_principal": "carga laboral",
+    "estilo_comunicativo": "colaborador"
+  },
+  "narrativas_por_nodo": {
+    "DEP_A1": "En las ultimas semanas me he sentido vacio casi todos los dias.",
+    "DEP_A2": "Ya nada me interesa, ni leer ni salir.",
+    "DEP_A3": "Como regular, ni mas ni menos que antes."
+  },
+  "consistencia_verificada": false,
+  "_nota": "VSP stub para smoke-testing del runner. Reemplazar con corpus real validado por el asesor clinico."
+}

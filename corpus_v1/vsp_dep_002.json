@@ -1,0 +1,20 @@
+{
+  "id": "vsp_dep_002",
+  "modulo": "Episodio_Depresivo_Mayor",
+  "vector_criterios": {"DEP_A1": false, "DEP_A2": false, "DEP_A3": false},
+  "ground_truth_diagnostico": "Episodio_Depresivo_Mayor_negativo",
+  "persona": {
+    "edad": 28,
+    "ocupacion": "ingeniero",
+    "contexto_familiar": "vive solo",
+    "estresor_principal": "ninguno significativo",
+    "estilo_comunicativo": "colaborador"
+  },
+  "narrativas_por_nodo": {
+    "DEP_A1": "He estado bien de animo en general.",
+    "DEP_A2": "Sigo disfrutando mis actividades.",
+    "DEP_A3": "Mi apetito y energia estan normales."
+  },
+  "consistencia_verificada": false,
+  "_nota": "VSP stub para smoke-testing del runner."
+}

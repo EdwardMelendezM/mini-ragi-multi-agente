@@ -1,0 +1,107 @@
+[project]
+name = "mini-magi"
+version = "0.1.0"
+description = "Mini-MAGI: sistema multi-agente de entrevista psiquiatrica guiada en espanol (depresion y TAG)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Mini-MAGI Thesis" },
+]
+keywords = ["psychiatry", "multi-agent", "llm", "clinical-nlp", "spanish"]
+
+# Runtime dependencies
+dependencies = [
+    "pydantic>=2.6,<3",
+    "pydantic-settings>=2.2,<3",
+    "anthropic>=0.39,<1",
+    "openai>=1.40,<2",
+    "tenacity>=8.2,<9",
+    "typer>=0.12,<1",
+    "python-dotenv>=1.0,<2",
+    "PyYAML>=6.0,<7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0,<9",
+    "pytest-mock>=3.12,<4",
+    "pytest-cov>=4.1,<5",
+    "ruff>=0.4,<1",
+    "pre-commit>=3.7,<4",
+    "mypy>=1.10,<2",
+]
+
+[project.scripts]
+mini-magi = "mini_magi.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mini_magi"]
+
+# ---- Ruff -----------------------------------------------------------------
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+# E/W: pycodestyle/pycodestyle warnings
+# F: pyflakes
+# I: isort
+# B: bugbear (common pitfalls)
+# UP: pyupgrade (modernize syntax)
+# SIM: simplify
+select = ["E", "W", "F", "I", "B", "UP", "SIM"]
+ignore = [
+    "E501",   # line length is handled by the formatter
+    "B008",   # function calls in defaults (Pydantic Field() pattern)
+    "SIM108", # ternary sometimes clearer than if/else
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["B011"]  # asserts are fine in tests
+
+# ---- Pytest ---------------------------------------------------------------
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = [
+    "-ra",
+    "--strict-markers",
+    "--strict-config",
+]
+testpaths = ["tests"]
+markers = [
+    "integration: tests that call real LLM APIs (deselected by default)",
+    "golden: golden conversation regression tests",
+    "safety: safety-module critical tests",
+]
+filterwarnings = [
+    "error",
+    "ignore::DeprecationWarning:pydantic.*",
+]
+
+# ---- Coverage -------------------------------------------------------------
+
+[tool.coverage.run]
+source = ["src/mini_magi"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+fail_under = 80
+
+# ---- MyPy -----------------------------------------------------------------
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+ignore_missing_imports = true  # third-party SDKs without stubs

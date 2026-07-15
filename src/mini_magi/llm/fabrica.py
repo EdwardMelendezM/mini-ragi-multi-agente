@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from .base import ClienteLLM
 
-
 PROVEEDORES_SOPORTADOS = ("claude", "openai")
 
 

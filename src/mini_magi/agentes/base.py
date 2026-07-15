@@ -6,7 +6,7 @@ from abc import ABC, abstractmethod
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ..esquemas import EstadoMemoria, NodoConocimiento
+    pass
 
 
 class AgenteBase(ABC):

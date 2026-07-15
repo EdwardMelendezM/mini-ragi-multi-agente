@@ -7,7 +7,6 @@ import pytest
 
 from mini_magi.grafo import GrafoConocimiento, IntegrityError
 
-
 NODO_VALIDO = {
     "id": "DEP_A1",
     "modulo": "DEP",
@@ -34,7 +33,9 @@ def _grafo_minimo(tmp_path: Path, nodos: list[dict]) -> Path:
 
 class TestCarga:
     def test_carga_grafo_stub_depresion(self):
-        ruta = Path(__file__).parents[2] / "src" / "mini_magi" / "grafo" / "datos" / "depresion.json"
+        ruta = (
+            Path(__file__).parents[2] / "src" / "mini_magi" / "grafo" / "datos" / "depresion.json"
+        )
         g = GrafoConocimiento.desde_json(ruta)
         assert len(g) > 0
         assert "DEP_A1" in g
@@ -95,7 +96,7 @@ class TestIntegridad:
         malo = {**NODO_VALIDO}
         malo.pop("transiciones")
         ruta = _grafo_minimo(tmp_path, [malo])
-        with pytest.raises(Exception):  # ValidationError o json
+        with pytest.raises((ValueError, Exception)):  # ValidationError o json
             GrafoConocimiento.desde_json(ruta)
 
 

@@ -8,7 +8,6 @@ from ..esquemas import AccionRA, NodoConocimiento, TurnoDialogo
 from ..llm import ClienteLLM, ErrorLLM, Mensaje
 from .base import AgenteBase, ErrorAgente
 
-
 PLANTILLA_EA_PATH = Path(__file__).parent.parent / "prompts" / "mente_empatica.txt"
 EA_TEMPERATURA = 0.6
 VENTANA_HISTORIAL = 3

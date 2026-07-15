@@ -11,7 +11,6 @@ from ..esquemas import AccionRA, Evidencia, NodoConocimiento
 from ..llm import ClienteLLM, ErrorLLM, Mensaje
 from .base import AgenteBase, ErrorAgente
 
-
 PLANTILLA_RA_PATH = Path(__file__).parent.parent / "prompts" / "mente_razonable.txt"
 RA_TEMPERATURA = 0.2
 

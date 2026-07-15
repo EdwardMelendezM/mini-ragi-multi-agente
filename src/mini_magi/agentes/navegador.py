@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from ..esquemas import AccionRA, NodoConocimiento
-from ..grafo import GrafoConocimiento, SENTINEL_FIN
+from ..grafo import SENTINEL_FIN, GrafoConocimiento
 from .base import AgenteBase
 
 

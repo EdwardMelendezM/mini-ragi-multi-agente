@@ -12,8 +12,7 @@ from mini_magi.agentes.mente_empatica import AgenteMenteEmpatica
 from mini_magi.agentes.mente_razonable import AgenteMenteRazonable
 from mini_magi.agentes.navegador import AgenteNavegador
 from mini_magi.agentes.seguridad import ModuloSeguridad
-from mini_magi.esquemas import AccionRA
-from mini_magi.grafo import GrafoConocimiento, SENTINEL_FIN
+from mini_magi.grafo import SENTINEL_FIN, GrafoConocimiento
 from mini_magi.llm import RespuestaLLM
 from mini_magi.orquestador import Orquestador
 
@@ -75,7 +74,15 @@ class TestOrquestador:
         ra = AgenteMenteRazonable(_cli_mock())
         ea = AgenteMenteEmpatica(_cli_mock())
         seg = ModuloSeguridad(cliente=None)
-        o = Orquestador(grafo_dep, modulo="depresion", navegador=nav, ra=ra, ea=ea, seguridad=seg, sesion_id="SES-123")
+        o = Orquestador(
+            grafo_dep,
+            modulo="depresion",
+            navegador=nav,
+            ra=ra,
+            ea=ea,
+            seguridad=seg,
+            sesion_id="SES-123",
+        )
         assert o.memoria.sesion_id == "SES-123"
 
     def test_modulo_inexistente_falla(self, grafo_dep):

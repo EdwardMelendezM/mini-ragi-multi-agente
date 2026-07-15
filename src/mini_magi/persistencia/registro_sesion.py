@@ -7,8 +7,8 @@ la evidencia y el diagnostico final leyendo unicamente el archivo JSONL.
 from __future__ import annotations
 
 import json
+from collections.abc import Iterator
 from pathlib import Path
-from typing import Iterator
 
 from ..esquemas import EstadoMemoria, Evidencia, TurnoDialogo
 
@@ -33,7 +33,13 @@ class RegistroSesion:
     # --------------------------------------------------------------------- #
 
     def guardar_turno(self, turno: TurnoDialogo) -> None:
-        self._escribir({"tipo": TIPO_TURNO, "sesion_id": self.sesion_id, "turno": turno.model_dump(mode="json")})
+        self._escribir(
+            {
+                "tipo": TIPO_TURNO,
+                "sesion_id": self.sesion_id,
+                "turno": turno.model_dump(mode="json"),
+            }
+        )
 
     def guardar_escalamiento(self, nivel: str, texto: str) -> None:
         self._escribir(
@@ -55,7 +61,13 @@ class RegistroSesion:
         )
 
     def guardar_cierre(self, memoria: EstadoMemoria) -> None:
-        self._escribir({"tipo": TIPO_CIERRE, "sesion_id": self.sesion_id, "estado": memoria.model_dump(mode="json")})
+        self._escribir(
+            {
+                "tipo": TIPO_CIERRE,
+                "sesion_id": self.sesion_id,
+                "estado": memoria.model_dump(mode="json"),
+            }
+        )
 
     def _escribir(self, registro: dict) -> None:
         with self.ruta.open("a", encoding="utf-8") as fh:

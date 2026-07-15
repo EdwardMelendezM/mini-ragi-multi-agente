@@ -7,12 +7,11 @@ semantica (sin estructura de grafo).
 from __future__ import annotations
 
 import uuid
-from typing import Iterable
 
 from ..grafo import GrafoConocimiento
 from ..llm import ClienteLLM, ErrorLLM, Mensaje
 from ..vsp import PerfilVSP
-from .base_comun import ResultadoEntrevista, SistemaComparable
+from .base_comun import ResultadoEntrevista
 from .directo import _es_cierre, _extraer_diagnostico, _respuesta_vsp_para_turno
 
 MAX_TURNOS_RAG = 12

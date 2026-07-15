@@ -21,7 +21,6 @@ from mini_magi.grafo import GrafoConocimiento
 from mini_magi.llm import crear_cliente
 from mini_magi.orquestador import Orquestador
 
-
 pytestmark = pytest.mark.integration
 
 

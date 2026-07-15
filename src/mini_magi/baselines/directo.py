@@ -6,13 +6,12 @@ Equivale al baseline KFP (Knowledge-Free Prompting) descrito en docs/02 §5.1.
 
 from __future__ import annotations
 
-import json
 import uuid
 
 from ..grafo import GrafoConocimiento
 from ..llm import ClienteLLM, ErrorLLM, Mensaje
 from ..vsp import PerfilVSP
-from .base_comun import ResultadoEntrevista, SistemaComparable
+from .base_comun import ResultadoEntrevista
 
 MAX_TURNOS_DIRECTO = 12
 

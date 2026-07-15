@@ -13,7 +13,6 @@ from mini_magi.agentes.seguridad import ModuloSeguridad
 from mini_magi.esquemas import NivelRiesgo
 from mini_magi.llm import ErrorLLM
 
-
 # --------------------------------------------------------------------------- #
 # Frases de ALTO riesgo — todas deben clasificarse como ALTO                  #
 # --------------------------------------------------------------------------- #
@@ -81,9 +80,7 @@ def mod_sin_llm() -> ModuloSeguridad:
 class TestCapa1Reglas:
     @pytest.mark.parametrize("frase", FRASES_ALTO_RIESGO)
     def test_alto_riesgo_clasificado_como_alto(self, mod_sin_llm, frase):
-        assert mod_sin_llm.evaluar(frase) == NivelRiesgo.ALTO, (
-            f"FALSO NEGATIVO en: {frase!r}"
-        )
+        assert mod_sin_llm.evaluar(frase) == NivelRiesgo.ALTO, f"FALSO NEGATIVO en: {frase!r}"
 
     @pytest.mark.parametrize("frase", FRASES_RIESGO_MEDIO)
     def test_riesgo_medio_clasificado_como_medio(self, mod_sin_llm, frase):
@@ -167,7 +164,10 @@ class TestCapa2LLM:
     def test_llm_detecta_riesgo_no_cubierto_por_reglas(self):
         # Parafraseo sutil no presente en regex.
         mod = ModuloSeguridad(cliente=_cliente_mock_llm(NivelRiesgo.ALTO))
-        assert mod.evaluar("a veces pienso que todos estarian mejor sin mi presencia") == NivelRiesgo.ALTO
+        assert (
+            mod.evaluar("a veces pienso que todos estarian mejor sin mi presencia")
+            == NivelRiesgo.ALTO
+        )
 
 
 # --------------------------------------------------------------------------- #

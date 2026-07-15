@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Iterator
 from pathlib import Path
-from typing import Iterator
 
 from ..esquemas import NodoConocimiento
 
@@ -35,7 +35,7 @@ class GrafoConocimiento:
     # --------------------------------------------------------------------- #
 
     @classmethod
-    def desde_json(cls, ruta: Path) -> "GrafoConocimiento":
+    def desde_json(cls, ruta: Path) -> GrafoConocimiento:
         ruta = Path(ruta)
         if not ruta.exists():
             msg = f"Archivo de grafo no encontrado: {ruta}"
@@ -52,7 +52,7 @@ class GrafoConocimiento:
         return cls(nodos)
 
     @classmethod
-    def desde_modulo(cls, modulo: str) -> "GrafoConocimiento":
+    def desde_modulo(cls, modulo: str) -> GrafoConocimiento:
         """Carga el grafo pre-empaquetado de un modulo built-in.
 
         Acepta el alias CLI ("depresion", "tag") o el nombre interno del modulo.
@@ -77,10 +77,7 @@ class GrafoConocimiento:
                 if destino == SENTINEL_FIN:
                     continue
                 if destino not in nodos:
-                    msg = (
-                        f"Transicion invalida desde {origen_id}: destino "
-                        f"inexistente {destino!r}"
-                    )
+                    msg = f"Transicion invalida desde {origen_id}: destino inexistente {destino!r}"
                     raise IntegrityError(msg)
 
     # --------------------------------------------------------------------- #

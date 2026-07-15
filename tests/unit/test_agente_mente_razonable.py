@@ -4,11 +4,11 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from mini_magi.agentes.mente_razonable import AgenteMenteRazonable, SalidaRA
 from mini_magi.agentes.base import ErrorAgente
-from mini_magi.esquemas import AccionRA, Evidencia, NodoConocimiento
-from mini_magi.llm import ErrorLLM, Mensaje, RespuestaLLM
+from mini_magi.agentes.mente_razonable import AgenteMenteRazonable, SalidaRA
+from mini_magi.esquemas import AccionRA, NodoConocimiento
 from mini_magi.grafo import GrafoConocimiento
+from mini_magi.llm import ErrorLLM, RespuestaLLM
 
 
 def _cliente_mock(json_response: dict | None = None, texto: str = "{}") -> MagicMock:

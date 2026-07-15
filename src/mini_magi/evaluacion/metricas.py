@@ -7,7 +7,7 @@ son trabajo de Paso 16.
 
 from __future__ import annotations
 
-from typing import Iterable
+from collections.abc import Iterable
 
 from ..baselines import ResultadoEntrevista
 
@@ -80,6 +80,7 @@ def _coincide(predicho: str, ground_truth: str) -> bool:
     """Comparacion tolerante: normaliza prefijos de modulo."""
     if not predicho or not ground_truth:
         return False
+
     # Normalizar: '_positivo' -> 'positivo', etc.
     def norm(s: str) -> str:
         s = s.lower()

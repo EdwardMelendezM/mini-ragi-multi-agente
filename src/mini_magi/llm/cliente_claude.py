@@ -8,8 +8,7 @@ from typing import Any
 
 from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_exponential
 
-from .base import ClienteLLM, ErrorLLM, Mensaje, RespuestaLLM
-
+from .base import ErrorLLM, Mensaje, RespuestaLLM
 
 _RETRYABLE = (TimeoutError, ConnectionError, OSError)
 
@@ -37,8 +36,7 @@ class ClienteClaude:
             key = api_key or os.environ.get("ANTHROPIC_API_KEY")
             if not key:
                 msg = (
-                    "ClienteClaude requiere ANTHROPIC_API_KEY en el entorno "
-                    "o el argumento api_key."
+                    "ClienteClaude requiere ANTHROPIC_API_KEY en el entorno o el argumento api_key."
                 )
                 raise ErrorLLM(msg)
             self._cliente = Anthropic(api_key=key)
@@ -87,9 +85,8 @@ class ClienteClaude:
             # Anthropic no tiene un modo JSON forzado nativo en todas las versiones;
             # pedimos JSON en el system prompt y luego intentamos parsear.
             kwargs["system"] = (
-                (kwargs.get("system", "") + "\n\n" if kwargs.get("system") else "")
-                + "Responde EXCLUSIVAMENTE en JSON valido. Sin texto fuera del JSON."
-            )
+                kwargs.get("system", "") + "\n\n" if kwargs.get("system") else ""
+            ) + "Responde EXCLUSIVAMENTE en JSON valido. Sin texto fuera del JSON."
 
         try:
             response = self._cliente.messages.create(**kwargs)

@@ -15,7 +15,6 @@ from mini_magi.llm import (
 from mini_magi.llm.cliente_claude import ClienteClaude
 from mini_magi.llm.cliente_openai import ClienteOpenAI
 
-
 # --------------------------------------------------------------------------- #
 # Fabrica                                                                     #
 # --------------------------------------------------------------------------- #

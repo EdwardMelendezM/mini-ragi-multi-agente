@@ -6,18 +6,16 @@ roles razonamiento/empatia (PI1/PI2).
 
 from __future__ import annotations
 
-import uuid
-
 from ..agentes.mente_empatica import AgenteMenteEmpatica
 from ..agentes.mente_razonable import AgenteMenteRazonable
 from ..agentes.navegador import AgenteNavegador
 from ..agentes.seguridad import ModuloSeguridad
 from ..esquemas import AccionRA, Evidencia, TurnoDialogo
-from ..grafo import GrafoConocimiento, SENTINEL_FIN
+from ..grafo import SENTINEL_FIN, GrafoConocimiento
 from ..llm import ClienteLLM, Mensaje
 from ..orquestador import Orquestador
 from ..vsp import PerfilVSP
-from .base_comun import ResultadoEntrevista, SistemaComparable
+from .base_comun import ResultadoEntrevista
 
 
 class BaselineAgenteUnico:
@@ -39,7 +37,9 @@ class BaselineAgenteUnico:
         seg = ModuloSeguridad(cliente=None)  # misma politica fail-closed
         unico = AgenteUnico(self.cliente)
         o = Orquestador(
-            self.grafo, modulo=_alias_a_modulo(vsp.modulo), navegador=nav,
+            self.grafo,
+            modulo=_alias_a_modulo(vsp.modulo),
+            navegador=nav,
             ra=unico,  # type: ignore[arg-type]
             ea=unico,  # type: ignore[arg-type]
             seguridad=seg,
@@ -152,7 +152,9 @@ class AgenteUnico(AgenteMenteRazonable, AgenteMenteEmpatica):
         texto = data.get("turno_espanol") or nodo.pregunta_base_es
         return texto
 
-    def _procesar_turno(self, o: Orquestador, entrada: str, historial: list[TurnoDialogo]) -> str | None:
+    def _procesar_turno(
+        self, o: Orquestador, entrada: str, historial: list[TurnoDialogo]
+    ) -> str | None:
         """Procesa un turno del VSP usando el agente unico y devuelve la salida."""
         historial.append(TurnoDialogo(hablante="participante", texto=entrada))
 

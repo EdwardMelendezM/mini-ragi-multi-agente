@@ -8,8 +8,7 @@ from typing import Any
 
 from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_exponential
 
-from .base import ClienteLLM, ErrorLLM, Mensaje, RespuestaLLM
-
+from .base import ErrorLLM, Mensaje, RespuestaLLM
 
 _RETRYABLE = (TimeoutError, ConnectionError, OSError)
 
@@ -32,10 +31,7 @@ class ClienteOpenAI:
 
             key = api_key or os.environ.get("OPENAI_API_KEY")
             if not key:
-                msg = (
-                    "ClienteOpenAI requiere OPENAI_API_KEY en el entorno "
-                    "o el argumento api_key."
-                )
+                msg = "ClienteOpenAI requiere OPENAI_API_KEY en el entorno o el argumento api_key."
                 raise ErrorLLM(msg)
             self._cliente = OpenAI(api_key=key)
         self.modelo = modelo or os.environ.get("OPENAI_MODEL", "gpt-4o-2024-08-06")

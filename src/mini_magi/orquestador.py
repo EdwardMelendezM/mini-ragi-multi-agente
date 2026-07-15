@@ -19,7 +19,7 @@ from .agentes.mente_razonable import AgenteMenteRazonable
 from .agentes.navegador import AgenteNavegador
 from .agentes.seguridad import ModuloSeguridad
 from .esquemas import AccionRA, EstadoMemoria, Evidencia, NivelRiesgo, TurnoDialogo
-from .grafo import GrafoConocimiento, SENTINEL_FIN
+from .grafo import SENTINEL_FIN, GrafoConocimiento
 
 # Mensaje de derivacion a lineas de crisis. El numero DEBE ser verificado contra
 # fuentes oficiales del pais de despliegue al momento de implementar (ver
@@ -40,7 +40,9 @@ def _utcnow() -> datetime:
     return datetime.now(timezone.utc)
 
 
-def _estado_inicial(grafo: GrafoConocimiento, modulo: str, sesion_id: str | None = None) -> EstadoMemoria:
+def _estado_inicial(
+    grafo: GrafoConocimiento, modulo: str, sesion_id: str | None = None
+) -> EstadoMemoria:
     primer_nodo = grafo.primer_nodo_de_modulo(modulo)
     return EstadoMemoria(
         sesion_id=sesion_id or str(uuid.uuid4()),
@@ -126,7 +128,9 @@ class Orquestador:
         # 6) EA redacta el siguiente turno.
         siguiente_nodo = self.grafo.obtener(siguiente)
         try:
-            texto = self.ea.redactar_turno(siguiente_nodo, salida_ra.accion, self.memoria.historial_turnos)
+            texto = self.ea.redactar_turno(
+                siguiente_nodo, salida_ra.accion, self.memoria.historial_turnos
+            )
         except Exception:
             # Fail-safe: si el EA falla, devolvemos la pregunta base directamente.
             texto = siguiente_nodo.pregunta_base_es
@@ -148,7 +152,9 @@ class Orquestador:
 
     def _sintetizar_diagnostico(self) -> str:
         cumplidos = [e.criterio for e in self.memoria.evidencia if e.accion == AccionRA.CUMPLE]
-        no_cumplidos = [e.criterio for e in self.memoria.evidencia if e.accion == AccionRA.NO_CUMPLE]
+        no_cumplidos = [
+            e.criterio for e in self.memoria.evidencia if e.accion == AccionRA.NO_CUMPLE
+        ]
         lineas = [
             f"Modulo evaluado: {self.memoria.modulo_activo}",
             f"Criterios cumplidos (n={len(cumplidos)}): {', '.join(cumplidos) or 'ninguno'}",

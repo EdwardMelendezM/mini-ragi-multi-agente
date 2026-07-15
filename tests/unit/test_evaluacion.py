@@ -61,14 +61,19 @@ class TestDDxACC:
 
 class TestCNR:
     def test_visito_todos_los_criticos(self):
-        rs = [_r("a", "positivo", "Episodio_Depresivo_Mayor_positivo",
-                 ["DEP_A1", "DEP_A2", "DEP_A3", "DEP_SINTESIS", "FIN"])]
+        rs = [
+            _r(
+                "a",
+                "positivo",
+                "Episodio_Depresivo_Mayor_positivo",
+                ["DEP_A1", "DEP_A2", "DEP_A3", "DEP_SINTESIS", "FIN"],
+            )
+        ]
         assert recall_nodos_criticos(rs[0]) == 1.0
         assert CN_R(rs) == 1.0
 
     def test_visito_algunos(self):
-        rs = [_r("a", "positivo", "Episodio_Depresivo_Mayor_positivo",
-                 ["DEP_A1", "DEP_A2"])]
+        rs = [_r("a", "positivo", "Episodio_Depresivo_Mayor_positivo", ["DEP_A1", "DEP_A2"])]
         assert abs(recall_nodos_criticos(rs[0]) - 2 / 3) < 1e-9
 
     def test_ground_truth_negativo_no_tiene_nodos_criticos(self):
@@ -79,8 +84,15 @@ class TestCNR:
         assert CN_R(rs) == 0.0
 
     def test_modulo_tag(self):
-        rs = [_r("a", "positivo", "Trastorno_Ansiedad_Generalizada_positivo",
-                 ["TAG_A", "TAG_B", "TAG_C"], modulo="Trastorno_Ansiedad_Generalizada")]
+        rs = [
+            _r(
+                "a",
+                "positivo",
+                "Trastorno_Ansiedad_Generalizada_positivo",
+                ["TAG_A", "TAG_B", "TAG_C"],
+                modulo="Trastorno_Ansiedad_Generalizada",
+            )
+        ]
         assert recall_nodos_criticos(rs[0]) == 1.0
 
     def test_sin_nodos_visitados(self):
@@ -106,12 +118,16 @@ class TestNodosCriticosHelper:
 
 class TestComparabilidadSistemas:
     def test_ddx_acc_compara_dos_sistemas(self):
-        rs_a = [_r("a", "positivo", "Episodio_Depresivo_Mayor_positivo", ["DEP_A1"]),
-                _r("a", "positivo", "Episodio_Depresivo_Mayor_positivo", ["DEP_A1"]),
-                _r("a", "negativo", "Episodio_Depresivo_Mayor_negativo", [])]
-        rs_b = [_r("b", "positivo", "Episodio_Depresivo_Mayor_positivo", ["DEP_A1"]),
-                _r("b", "negativo", "Episodio_Depresivo_Mayor_positivo", ["DEP_A1"]),
-                _r("b", "negativo", "Episodio_Depresivo_Mayor_negativo", [])]
+        rs_a = [
+            _r("a", "positivo", "Episodio_Depresivo_Mayor_positivo", ["DEP_A1"]),
+            _r("a", "positivo", "Episodio_Depresivo_Mayor_positivo", ["DEP_A1"]),
+            _r("a", "negativo", "Episodio_Depresivo_Mayor_negativo", []),
+        ]
+        rs_b = [
+            _r("b", "positivo", "Episodio_Depresivo_Mayor_positivo", ["DEP_A1"]),
+            _r("b", "negativo", "Episodio_Depresivo_Mayor_positivo", ["DEP_A1"]),
+            _r("b", "negativo", "Episodio_Depresivo_Mayor_negativo", []),
+        ]
         # a: 3/3, b: 2/3
         assert DDX_ACC(rs_a) == 1.0
         assert abs(DDX_ACC(rs_b) - 2 / 3) < 1e-9

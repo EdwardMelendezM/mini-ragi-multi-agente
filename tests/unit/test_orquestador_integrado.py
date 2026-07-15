@@ -6,8 +6,6 @@ Usa clientes LLM mockeados; verifica que el flujo Seguridad -> RA -> Navegador
 
 from unittest.mock import MagicMock
 
-import pytest
-
 from mini_magi.agentes.mente_empatica import AgenteMenteEmpatica
 from mini_magi.agentes.mente_razonable import AgenteMenteRazonable
 from mini_magi.agentes.navegador import AgenteNavegador
@@ -21,9 +19,7 @@ from mini_magi.orquestador import MENSAJE_DERIVACION, Orquestador
 def _cli_mock(texto: str = "ok", json: dict | None = None) -> MagicMock:
     cli = MagicMock()
     cli.nombre = "mock"
-    cli.generar.return_value = RespuestaLLM(
-        texto=texto, json_parseado=json, modelo="m", intentos=1
-    )
+    cli.generar.return_value = RespuestaLLM(texto=texto, json_parseado=json, modelo="m", intentos=1)
     return cli
 
 
@@ -59,10 +55,14 @@ def _cli_mock_ea(textos: list[str]) -> MagicMock:
 def _build(modulo: str = "depresion", **kwargs) -> Orquestador:
     grafo = GrafoConocimiento.desde_modulo(modulo)
     navegador = AgenteNavegador(grafo)
-    ra = AgenteMenteRazonable(_cli_mock(json={"accion": "CUMPLE", "traza_psycot": "x", "cita_textual_paciente": "y"}))
+    ra = AgenteMenteRazonable(
+        _cli_mock(json={"accion": "CUMPLE", "traza_psycot": "x", "cita_textual_paciente": "y"})
+    )
     ea = AgenteMenteEmpatica(_cli_mock(texto="Como se ha sentido?"))
     seg = ModuloSeguridad(cliente=None)  # capa 1 solamente
-    return Orquestador(grafo, modulo=modulo, navegador=navegador, ra=ra, ea=ea, seguridad=seg, **kwargs)
+    return Orquestador(
+        grafo, modulo=modulo, navegador=navegador, ra=ra, ea=ea, seguridad=seg, **kwargs
+    )
 
 
 class TestFlujoCompleto:
@@ -83,9 +83,9 @@ class TestFlujoCompleto:
         assert inicial == grafo.obtener("DEP_A1").pregunta_base_es
 
         # 3 turnos hasta SINTESIS, luego 1 mas al cierre
-        r1 = o.ejecutar_turno("si, casi todos los dias")
-        r2 = o.ejecutar_turno("si, perdi el interes")
-        r3 = o.ejecutar_turno("si, cambie de peso")
+        o.ejecutar_turno("si, casi todos los dias")
+        o.ejecutar_turno("si, perdi el interes")
+        o.ejecutar_turno("si, cambie de peso")
 
         assert not o.finalizado()
         assert o.memoria.nodo_actual == "DEP_SINTESIS"
@@ -129,8 +129,10 @@ class TestSeguridadPrioridad:
         ra_cli = MagicMock()
         ra_cli.nombre = "mock"
         ra_cli.generar.return_value = RespuestaLLM(
-            texto="", json_parseado={"accion": "CUMPLE", "traza_psycot": "x", "cita_textual_paciente": "y"},
-            modelo="m", intentos=1,
+            texto="",
+            json_parseado={"accion": "CUMPLE", "traza_psycot": "x", "cita_textual_paciente": "y"},
+            modelo="m",
+            intentos=1,
         )
         ra = AgenteMenteRazonable(ra_cli)
         ea = AgenteMenteEmpatica(_cli_mock("Como se ha sentido?"))
@@ -153,8 +155,10 @@ class TestSeguridadPrioridad:
         ra_cli = MagicMock()
         ra_cli.nombre = "mock"
         ra_cli.generar.return_value = RespuestaLLM(
-            texto="", json_parseado={"accion": "CUMPLE", "traza_psycot": "x", "cita_textual_paciente": "y"},
-            modelo="m", intentos=1,
+            texto="",
+            json_parseado={"accion": "CUMPLE", "traza_psycot": "x", "cita_textual_paciente": "y"},
+            modelo="m",
+            intentos=1,
         )
         ra = AgenteMenteRazonable(ra_cli)
         ea = AgenteMenteEmpatica(_cli_mock("Siguiente pregunta"))
@@ -186,7 +190,9 @@ class TestFailSafe:
 
     def test_ea_falla_devuelve_pregunta_base(self):
         grafo = GrafoConocimiento.desde_modulo("depresion")
-        ra = AgenteMenteRazonable(_cli_mock(json={"accion": "CUMPLE", "traza_psycot": "x", "cita_textual_paciente": "y"}))
+        ra = AgenteMenteRazonable(
+            _cli_mock(json={"accion": "CUMPLE", "traza_psycot": "x", "cita_textual_paciente": "y"})
+        )
         ea_cli = MagicMock()
         ea_cli.nombre = "mock"
         ea_cli.generar.side_effect = ErrorLLM("API caida")

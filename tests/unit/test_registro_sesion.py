@@ -69,8 +69,11 @@ class TestLectura:
         r = RegistroSesion(tmp_jsonl, sesion_id="SES-4")
         r.guardar_evidencia(
             Evidencia(
-                nodo="DEP_A1", criterio="A1", cita_textual_paciente="x",
-                accion=AccionRA.CUMPLE, traza_psycot="t",
+                nodo="DEP_A1",
+                criterio="A1",
+                cita_textual_paciente="x",
+                accion=AccionRA.CUMPLE,
+                traza_psycot="t",
             )
         )
         evs = RegistroSesion.reconstruir_evidencia(tmp_jsonl)
@@ -108,8 +111,13 @@ class TestLectura:
         r.guardar_turno(TurnoDialogo(hablante="participante", texto="hola"))
         r.guardar_turno(TurnoDialogo(hablante="sistema", texto="bienvenido"))
         r.guardar_evidencia(
-            Evidencia(nodo="X", criterio="X", cita_textual_paciente="",
-                      accion=AccionRA.CUMPLE, traza_psycot="t")
+            Evidencia(
+                nodo="X",
+                criterio="X",
+                cita_textual_paciente="",
+                accion=AccionRA.CUMPLE,
+                traza_psycot="t",
+            )
         )
         m = EstadoMemoria(sesion_id="SES-FULL", modulo_activo="M", nodo_actual="FIN")
         r.guardar_cierre(m)

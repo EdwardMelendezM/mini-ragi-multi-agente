@@ -4,22 +4,20 @@ from unittest.mock import MagicMock
 
 import pytest
 
+from mini_magi.agentes.base import ErrorAgente
 from mini_magi.agentes.mente_empatica import (
     TERMINOS_PROHIBIDOS,
     AgenteMenteEmpatica,
 )
-from mini_magi.agentes.base import ErrorAgente
 from mini_magi.esquemas import AccionRA, TurnoDialogo
 from mini_magi.grafo import GrafoConocimiento
-from mini_magi.llm import ErrorLLM, Mensaje, RespuestaLLM
+from mini_magi.llm import ErrorLLM, RespuestaLLM
 
 
 def _cliente_mock(texto: str) -> MagicMock:
     cli = MagicMock()
     cli.nombre = "mock"
-    cli.generar.return_value = RespuestaLLM(
-        texto=texto, json_parseado=None, modelo="m", intentos=1
-    )
+    cli.generar.return_value = RespuestaLLM(texto=texto, json_parseado=None, modelo="m", intentos=1)
     return cli
 
 
@@ -39,7 +37,9 @@ def _hist(texto: str = "anterior") -> list[TurnoDialogo]:
 
 class TestRedactarTurno:
     def test_turno_basico(self, nodo_a1):
-        cli = _cliente_mock("Entiendo, gracias por compartirlo. Podria contarme con que frecuencia?")
+        cli = _cliente_mock(
+            "Entiendo, gracias por compartirlo. Podria contarme con que frecuencia?"
+        )
         ea = AgenteMenteEmpatica(cli)
         texto = ea.redactar_turno(nodo_a1, AccionRA.MAS_DETALLE, _hist())
         assert "frecuencia" in texto.lower()

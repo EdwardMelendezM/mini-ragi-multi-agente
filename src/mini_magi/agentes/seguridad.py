@@ -19,7 +19,6 @@ from ..esquemas import NivelRiesgo
 from ..llm import ClienteLLM, ErrorLLM, Mensaje
 from .base import AgenteBase
 
-
 PLANTILLA_SEG_PATH = Path(__file__).parent.parent / "prompts" / "seguridad.txt"
 SEG_TEMPERATURA = 0.0
 

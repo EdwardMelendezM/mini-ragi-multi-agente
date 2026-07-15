@@ -11,7 +11,6 @@ from mini_magi.baselines import (
     ResultadoEntrevista,
     SistemaComparable,
 )
-from mini_magi.baselines.directo import _PROMPT_DIRECTO
 from mini_magi.grafo import GrafoConocimiento
 from mini_magi.llm import ErrorLLM, RespuestaLLM
 from mini_magi.vsp import GeneradorVSP, PerfilVSP
@@ -107,17 +106,21 @@ class TestBaselineAgenteUnico:
                 RespuestaLLM(
                     texto="",
                     json_parseado={
-                        "accion": a, "traza_psycot": "x",
-                        "cita_textual_paciente": "y", "turno_espanol": "ok",
+                        "accion": a,
+                        "traza_psycot": "x",
+                        "cita_textual_paciente": "y",
+                        "turno_espanol": "ok",
                     },
-                    modelo="m", intentos=1,
+                    modelo="m",
+                    intentos=1,
                 )
             )
             respuestas.append(
                 RespuestaLLM(
                     texto="",
                     json_parseado={"turno_espanol": "Como se ha sentido?"},
-                    modelo="m", intentos=1,
+                    modelo="m",
+                    intentos=1,
                 )
             )
         cli = MagicMock()
@@ -137,17 +140,21 @@ class TestBaselineAgenteUnico:
                 RespuestaLLM(
                     texto="",
                     json_parseado={
-                        "accion": "CUMPLE", "traza_psycot": "x",
-                        "cita_textual_paciente": "y", "turno_espanol": "ok",
+                        "accion": "CUMPLE",
+                        "traza_psycot": "x",
+                        "cita_textual_paciente": "y",
+                        "turno_espanol": "ok",
                     },
-                    modelo="m", intentos=1,
+                    modelo="m",
+                    intentos=1,
                 )
             )
             respuestas.append(
                 RespuestaLLM(
                     texto="",
                     json_parseado={"turno_espanol": "ok"},
-                    modelo="m", intentos=1,
+                    modelo="m",
+                    intentos=1,
                 )
             )
         cli = MagicMock()

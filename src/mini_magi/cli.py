@@ -8,7 +8,6 @@ Subcomandos:
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Optional
 
 import typer
 import yaml
@@ -31,7 +30,7 @@ def _construir_orquestador(
     ea_provider: str,
     ra_temperatura: float = 0.2,
     ea_temperatura: float = 0.6,
-    sesion_id: Optional[str] = None,
+    sesion_id: str | None = None,
 ) -> Orquestador:
     """Ensambla el orquestador completo a partir de los parametros."""
     grafo = GrafoConocimiento.desde_modulo(modulo)
@@ -54,11 +53,15 @@ def entrevistar(
 ) -> None:
     """Inicia una entrevista interactiva. Requiere API keys en .env."""
     config = cargar_configuracion()
-    typer.echo(f"[Mini-MAGI] Modulo: {modulo} | RA: {ra_provider} (t={config.ra_temperatura}) "
-               f"| EA: {ea_provider} (t={config.ea_temperatura})")
+    typer.echo(
+        f"[Mini-MAGI] Modulo: {modulo} | RA: {ra_provider} (t={config.ra_temperatura}) "
+        f"| EA: {ea_provider} (t={config.ea_temperatura})"
+    )
     try:
         o = _construir_orquestador(
-            modulo, ra_provider, ea_provider,
+            modulo,
+            ra_provider,
+            ea_provider,
             ra_temperatura=config.ra_temperatura,
             ea_temperatura=config.ea_temperatura,
         )

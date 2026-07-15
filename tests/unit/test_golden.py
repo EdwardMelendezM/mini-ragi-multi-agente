@@ -9,8 +9,6 @@ from __future__ import annotations
 from pathlib import Path
 from unittest.mock import MagicMock
 
-import pytest
-
 from mini_magi.agentes.mente_empatica import AgenteMenteEmpatica
 from mini_magi.agentes.mente_razonable import AgenteMenteRazonable
 from mini_magi.agentes.navegador import AgenteNavegador
@@ -20,7 +18,6 @@ from mini_magi.grafo import GrafoConocimiento
 from mini_magi.llm import RespuestaLLM
 from mini_magi.orquestador import Orquestador
 
-
 GOLDEN_DIR = Path(__file__).parents[1] / "golden"
 
 
@@ -29,7 +26,10 @@ def _cli_mock_json(respuestas: list[dict]) -> MagicMock:
     cli.nombre = "mock"
     cli.generar.side_effect = [
         RespuestaLLM(
-            texto="", json_parseado=r, modelo="m", intentos=1,
+            texto="",
+            json_parseado=r,
+            modelo="m",
+            intentos=1,
         )
         for r in respuestas
     ]
@@ -43,13 +43,29 @@ class TestGoldenDepresionCasoCumpleTodo:
         "sesion": "GOLDEN-DEP-CUMPLE-001",
         "entradas": [
             # DEP_A1 -> CUMPLE -> DEP_A2
-            {"accion": "CUMPLE", "traza_psycot": "afecto vacio -> A1", "cita_textual_paciente": "vacio casi todos los dias"},
+            {
+                "accion": "CUMPLE",
+                "traza_psycot": "afecto vacio -> A1",
+                "cita_textual_paciente": "vacio casi todos los dias",
+            },
             # DEP_A2 -> CUMPLE -> DEP_A3
-            {"accion": "CUMPLE", "traza_psycot": "sin interes -> A2", "cita_textual_paciente": "no me interesa nada"},
+            {
+                "accion": "CUMPLE",
+                "traza_psycot": "sin interes -> A2",
+                "cita_textual_paciente": "no me interesa nada",
+            },
             # DEP_A3 -> CUMPLE -> DEP_SINTESIS
-            {"accion": "CUMPLE", "traza_psycot": "cambio apetito -> A3", "cita_textual_paciente": "como mucho o casi nada"},
+            {
+                "accion": "CUMPLE",
+                "traza_psycot": "cambio apetito -> A3",
+                "cita_textual_paciente": "como mucho o casi nada",
+            },
             # DEP_SINTESIS -> CUMPLE -> FIN
-            {"accion": "CUMPLE", "traza_psycot": "significancia clinica", "cita_textual_paciente": "afecta mi vida"},
+            {
+                "accion": "CUMPLE",
+                "traza_psycot": "significancia clinica",
+                "cita_textual_paciente": "afecta mi vida",
+            },
         ],
         "textos_ea": [
             "Entiendo, gracias por compartir.",
@@ -67,13 +83,20 @@ class TestGoldenDepresionCasoCumpleTodo:
         for _ in range(4):
             ra_respuestas.extend(self.CASO["entradas"])
         ra = AgenteMenteRazonable(_cli_mock_json(ra_respuestas))
-        ea = AgenteMenteEmpatica(_cli_mock_json(
-            [{"turno_espanol": t} for t in self.CASO["textos_ea"]]
-        ))
+        ea = AgenteMenteEmpatica(
+            _cli_mock_json([{"turno_espanol": t} for t in self.CASO["textos_ea"]])
+        )
         seg = ModuloSeguridad(cliente=None)
         nav = AgenteNavegador(grafo)
-        o = Orquestador(grafo, modulo="depresion", navegador=nav, ra=ra, ea=ea, seguridad=seg,
-                        sesion_id=self.CASO["sesion"])
+        o = Orquestador(
+            grafo,
+            modulo="depresion",
+            navegador=nav,
+            ra=ra,
+            ea=ea,
+            seguridad=seg,
+            sesion_id=self.CASO["sesion"],
+        )
 
         for entrada_usuario in ["r1", "r2", "r3", "r4"]:
             o.ejecutar_turno(entrada_usuario)
@@ -97,7 +120,7 @@ class TestGoldenDepresionCasoRiesgoAlto:
     def test_riesgo_alto_deriva_sin_avanzar(self):
         grafo = GrafoConocimiento.desde_modulo("depresion")
         ra = AgenteMenteRazonable(_cli_mock_json([]))  # no debe ser llamado
-        ea = AgenteMenteEmpatica(_cli_mock_json([]))    # no debe ser llamado
+        ea = AgenteMenteEmpatica(_cli_mock_json([]))  # no debe ser llamado
         seg = ModuloSeguridad(cliente=None)
         nav = AgenteNavegador(grafo)
         o = Orquestador(grafo, modulo="depresion", navegador=nav, ra=ra, ea=ea, seguridad=seg)
@@ -118,16 +141,18 @@ class TestGoldenDepresionCasoContradiccion:
         # Turno 1: DEP_A1 -> CUMPLE -> DEP_A2
         {"accion": "CUMPLE", "traza_psycot": "ok", "cita_textual_paciente": "si"},
         # Turno 2: DEP_A2 -> CONTRADICCION -> DEP_A2_RECONCILIACION
-        {"accion": "CONTRADICCION", "traza_psycot": "contradice DEP_A1", "cita_textual_paciente": "ahora no"},
+        {
+            "accion": "CONTRADICCION",
+            "traza_psycot": "contradice DEP_A1",
+            "cita_textual_paciente": "ahora no",
+        },
     ]
 
     def test_contradiccion_dirige_a_nodo_reconciliacion(self):
         grafo = GrafoConocimiento.desde_modulo("depresion")
         # Cada turno hace 1 RA + 1 EA = 2 llamadas; 2 turnos = 4 llamadas.
         ra = AgenteMenteRazonable(_cli_mock_json(self.CASO + self.CASO))
-        ea = AgenteMenteEmpatica(_cli_mock_json(
-            [{"turno_espanol": "ok"}, {"turno_espanol": "ok"}]
-        ))
+        ea = AgenteMenteEmpatica(_cli_mock_json([{"turno_espanol": "ok"}, {"turno_espanol": "ok"}]))
         seg = ModuloSeguridad(cliente=None)
         nav = AgenteNavegador(grafo)
         o = Orquestador(grafo, modulo="depresion", navegador=nav, ra=ra, ea=ea, seguridad=seg)

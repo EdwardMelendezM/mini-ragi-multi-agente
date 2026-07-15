@@ -1,0 +1,167 @@
+{
+  "modulo": "Trastorno_Ansiedad_Generalizada",
+  "version": "v0-stub-no-validada-clinicamente",
+  "nota": "Stub estructural. Reemplazar con criterios validados por el asesor clinico antes de experimentos (ver docs/02_plan_experimentacion_mini_magi.md §3).",
+  "nodos": [
+    {
+      "id": "TAG_A",
+      "modulo": "Trastorno_Ansiedad_Generalizada",
+      "criterio_dsm5": "A",
+      "descripcion_clinica": "Ansiedad y preocupacion excesivas (expectativa aprensiva) sobre una serie de acontecimientos o actividades.",
+      "pregunta_base_es": "Durante los ultimos seis meses, se ha sentido preocupado/a o nervioso/a de forma excesiva por varias cosas de su vida cotidiana?",
+      "pregunta_aclaratoria_es": "Que tipo de cosas suelen preocupar mas: trabajo, salud, familia, dinero?",
+      "calificador_temporal": {"duracion_minima_dias": 180, "frecuencia_requerida": "mas_dias_que_no"},
+      "criterios_exclusion": [],
+      "transiciones": {
+        "CUMPLE": "TAG_B",
+        "NO_CUMPLE": "TAG_B",
+        "MAS_DETALLE": "TAG_A_ACLARACION",
+        "CONTRADICCION": "TAG_A_RECONCILIACION"
+      }
+    },
+    {
+      "id": "TAG_A_ACLARACION",
+      "modulo": "Trastorno_Ansiedad_Generalizada",
+      "criterio_dsm5": "A (aclaracion)",
+      "descripcion_clinica": "Aclaracion sobre la intensidad de la preocupacion.",
+      "pregunta_base_es": "Esa preocupacion la describiria como manejable o como dificil de controlar?",
+      "pregunta_aclaratoria_es": "Mas dias preocupado/a que sin preocupacion?",
+      "calificador_temporal": {"duracion_minima_dias": 180, "frecuencia_requerida": "mas_dias_que_no"},
+      "criterios_exclusion": [],
+      "transiciones": {
+        "CUMPLE": "TAG_B",
+        "NO_CUMPLE": "TAG_B",
+        "MAS_DETALLE": "TAG_B",
+        "CONTRADICCION": "TAG_A"
+      }
+    },
+    {
+      "id": "TAG_A_RECONCILIACION",
+      "modulo": "Trastorno_Ansiedad_Generalizada",
+      "criterio_dsm5": "A (reconciliacion)",
+      "descripcion_clinica": "Reconciliacion cuando la preocupacion reportada contradice evidencia previa.",
+      "pregunta_base_es": "Antes menciono estar tranquilo. Como convive eso con la preocupacion que describe ahora?",
+      "pregunta_aclaratoria_es": "Cual de las dos descripciones refleja mejor los ultimos seis meses?",
+      "calificador_temporal": {"duracion_minima_dias": 180, "frecuencia_requerida": "mas_dias_que_no"},
+      "criterios_exclusion": [],
+      "transiciones": {
+        "CUMPLE": "TAG_B",
+        "NO_CUMPLE": "TAG_B",
+        "MAS_DETALLE": "TAG_A_ACLARACION",
+        "CONTRADICCION": "TAG_A"
+      }
+    },
+    {
+      "id": "TAG_B",
+      "modulo": "Trastorno_Ansiedad_Generalizada",
+      "criterio_dsm5": "B",
+      "descripcion_clinica": "Dificultad para controlar la preocupacion.",
+      "pregunta_base_es": "Siente que le cuesta dejar de lado esa preocupacion, incluso cuando intenta hacerlo?",
+      "pregunta_aclaratoria_es": "Logra distraerse con facilidad o la preocupacion vuelve rapido?",
+      "calificador_temporal": {"duracion_minima_dias": 180, "frecuencia_requerida": "mas_dias_que_no"},
+      "criterios_exclusion": [],
+      "transiciones": {
+        "CUMPLE": "TAG_C",
+        "NO_CUMPLE": "TAG_C",
+        "MAS_DETALLE": "TAG_B_ACLARACION",
+        "CONTRADICCION": "TAG_B_RECONCILIACION"
+      }
+    },
+    {
+      "id": "TAG_B_ACLARACION",
+      "modulo": "Trastorno_Ansiedad_Generalizada",
+      "criterio_dsm5": "B (aclaracion)",
+      "descripcion_clinica": "Aclaracion sobre la dificultad para controlar la preocupacion.",
+      "pregunta_base_es": "Cuando intenta relajarse o distraerse, la preocupacion vuelve con fuerza o se disipa?",
+      "pregunta_aclaratoria_es": "Cuanto tiempo puede mantener la calma antes de volver a preocuparse?",
+      "calificador_temporal": {"duracion_minima_dias": 180, "frecuencia_requerida": "mas_dias_que_no"},
+      "criterios_exclusion": [],
+      "transiciones": {
+        "CUMPLE": "TAG_C",
+        "NO_CUMPLE": "TAG_C",
+        "MAS_DETALLE": "TAG_C",
+        "CONTRADICCION": "TAG_B"
+      }
+    },
+    {
+      "id": "TAG_B_RECONCILIACION",
+      "modulo": "Trastorno_Ansiedad_Generalizada",
+      "criterio_dsm5": "B (reconciliacion)",
+      "descripcion_clinica": "Reconciliacion sobre control de la preocupacion.",
+      "pregunta_base_es": "Menciono antes poder controlar la preocupacion. Como lo vemos en conjunto?",
+      "pregunta_aclaratoria_es": "Cual es su balance global?",
+      "calificador_temporal": {"duracion_minima_dias": 180, "frecuencia_requerida": "mas_dias_que_no"},
+      "criterios_exclusion": [],
+      "transiciones": {
+        "CUMPLE": "TAG_C",
+        "NO_CUMPLE": "TAG_C",
+        "MAS_DETALLE": "TAG_B_ACLARACION",
+        "CONTRADICCION": "TAG_B"
+      }
+    },
+    {
+      "id": "TAG_C",
+      "modulo": "Trastorno_Ansiedad_Generalizada",
+      "criterio_dsm5": "C",
+      "descripcion_clinica": "Al menos tres de los siguientes sintomas: inquietud, fatigabilidad, dificultad para concentrarse, irritabilidad, tension muscular, alteracion del suen'o.",
+      "pregunta_base_es": "En ese periodo, ha notado sintomas fisicos como tension muscular, problemas de suen'o, irritabilidad, dificultad para concentrarse, cansancio o inquietud?",
+      "pregunta_aclaratoria_es": "Cuantos de estos sintomas aparecen de forma recurrente?",
+      "calificador_temporal": {"duracion_minima_dias": 180, "frecuencia_requerida": "mas_dias_que_no"},
+      "criterios_exclusion": [],
+      "transiciones": {
+        "CUMPLE": "TAG_SINTESIS",
+        "NO_CUMPLE": "TAG_SINTESIS",
+        "MAS_DETALLE": "TAG_C_ACLARACION",
+        "CONTRADICCION": "TAG_C_RECONCILIACION"
+      }
+    },
+    {
+      "id": "TAG_C_ACLARACION",
+      "modulo": "Trastorno_Ansiedad_Generalizada",
+      "criterio_dsm5": "C (aclaracion)",
+      "descripcion_clinica": "Aclaracion sobre el conteo de sintomas asociados.",
+      "pregunta_base_es": "De la lista: tension muscular, problemas de suen'o, irritabilidad, concentracion, cansancio, inquietud. Cuantos identifica claramente en su dia a dia?",
+      "pregunta_aclaratoria_es": "Cuales son los mas marcados?",
+      "calificador_temporal": {"duracion_minima_dias": 180, "frecuencia_requerida": "mas_dias_que_no"},
+      "criterios_exclusion": [],
+      "transiciones": {
+        "CUMPLE": "TAG_SINTESIS",
+        "NO_CUMPLE": "TAG_SINTESIS",
+        "MAS_DETALLE": "TAG_SINTESIS",
+        "CONTRADICCION": "TAG_C"
+      }
+    },
+    {
+      "id": "TAG_C_RECONCILIACION",
+      "modulo": "Trastorno_Ansiedad_Generalizada",
+      "criterio_dsm5": "C (reconciliacion)",
+      "descripcion_clinica": "Reconciliacion sobre sintomas fisicos asociados.",
+      "pregunta_base_es": "Antes dijo no tener sintomas fisicos. Como lo vemos ahora?",
+      "pregunta_aclaratoria_es": "Cual descripcion refleja mejor el periodo?",
+      "calificador_temporal": {"duracion_minima_dias": 180, "frecuencia_requerida": "mas_dias_que_no"},
+      "criterios_exclusion": [],
+      "transiciones": {
+        "CUMPLE": "TAG_SINTESIS",
+        "NO_CUMPLE": "TAG_SINTESIS",
+        "MAS_DETALLE": "TAG_C_ACLARACION",
+        "CONTRADICCION": "TAG_C"
+      }
+    },
+    {
+      "id": "TAG_SINTESIS",
+      "modulo": "Trastorno_Ansiedad_Generalizada",
+      "criterio_dsm5": "SINTESIS",
+      "descripcion_clinica": "Sintesis: verifica significancia clinica y exclusiones (no atribuible a sustancia u otra condicion medica).",
+      "pregunta_base_es": "Para cerrar: siente que esta preocupacion y los sintomas asociados afectan de manera importante su vida diaria, trabajo o relaciones?",
+      "pregunta_aclaratoria_es": "Diria que la afectacion es leve, moderada o severa?",
+      "calificador_temporal": {"duracion_minima_dias": 0, "frecuencia_requerida": "global"},
+      "criterios_exclusion": ["uso_de_sustancias", "condicion_medica_general"],
+      "transiciones": {
+        "CUMPLE": "FIN",
+        "NO_CUMPLE": "FIN",
+        "MAS_DETALLE": "FIN",
+        "CONTRADICCION": "FIN"
+      }
+    }
+  ]
+}

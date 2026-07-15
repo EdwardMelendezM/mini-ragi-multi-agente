@@ -1,0 +1,167 @@
+{
+  "modulo": "Episodio_Depresivo_Mayor",
+  "version": "v0-stub-no-validada-clinicamente",
+  "nota": "Stub estructural. Reemplazar con criterios validados por el asesor clinico antes de experimentos (ver docs/02_plan_experimentacion_mini_magi.md §3).",
+  "nodos": [
+    {
+      "id": "DEP_A1",
+      "modulo": "Episodio_Depresivo_Mayor",
+      "criterio_dsm5": "A1",
+      "descripcion_clinica": "Estado de animo depresivo la mayor parte del dia, casi todos los dias, segun lo indica el propio sujeto o la observacion de otros.",
+      "pregunta_base_es": "En las ultimas dos semanas, se ha sentido triste, vacio o sin esperanza la mayoria de los dias?",
+      "pregunta_aclaratoria_es": "Podria contarme con que frecuencia ha sentido esto: casi todos los dias, varios dias, o solo de vez en cuando?",
+      "calificador_temporal": {"duracion_minima_dias": 14, "frecuencia_requerida": "casi_diaria"},
+      "criterios_exclusion": ["uso_de_sustancias", "condicion_medica_general"],
+      "transiciones": {
+        "CUMPLE": "DEP_A2",
+        "NO_CUMPLE": "DEP_A2",
+        "MAS_DETALLE": "DEP_A1_ACLARACION",
+        "CONTRADICCION": "DEP_A1_RECONCILIACION"
+      }
+    },
+    {
+      "id": "DEP_A1_ACLARACION",
+      "modulo": "Episodio_Depresivo_Mayor",
+      "criterio_dsm5": "A1 (aclaracion)",
+      "descripcion_clinica": "Aclaracion sobre la frecuencia del estado de animo depresivo.",
+      "pregunta_base_es": "Entiendo. Para tener una idea mas clara, en un dia tipico de esas dos semanas, cuanto duraba esa sensacion: horas, casi todo el dia, o todo el dia?",
+      "pregunta_aclaratoria_es": "Y cuantos dias a la semana aparecia esa sensacion?",
+      "calificador_temporal": {"duracion_minima_dias": 14, "frecuencia_requerida": "casi_diaria"},
+      "criterios_exclusion": [],
+      "transiciones": {
+        "CUMPLE": "DEP_A2",
+        "NO_CUMPLE": "DEP_A2",
+        "MAS_DETALLE": "DEP_A2",
+        "CONTRADICCION": "DEP_A1_RECONCILIACION"
+      }
+    },
+    {
+      "id": "DEP_A1_RECONCILIACION",
+      "modulo": "Episodio_Depresivo_Mayor",
+      "criterio_dsm5": "A1 (reconciliacion)",
+      "descripcion_clinica": "Reconciliacion cuando la respuesta contradice evidencia previa.",
+      "pregunta_base_es": "Noto que antes menciono algo un poco diferente. Podria ayudarme a entender como se siente ahora en relacion a esas dos semanas?",
+      "pregunta_aclaratoria_es": "Cual de las dos descripciones se acerca mas a lo que vivio?",
+      "calificador_temporal": {"duracion_minima_dias": 14, "frecuencia_requerida": "casi_diaria"},
+      "criterios_exclusion": [],
+      "transiciones": {
+        "CUMPLE": "DEP_A2",
+        "NO_CUMPLE": "DEP_A2",
+        "MAS_DETALLE": "DEP_A1_ACLARACION",
+        "CONTRADICCION": "DEP_A1"
+      }
+    },
+    {
+      "id": "DEP_A2",
+      "modulo": "Episodio_Depresivo_Mayor",
+      "criterio_dsm5": "A2",
+      "descripcion_clinica": "Marcada diminution del interes o del placer en todas o casi todas las actividades durante la mayor parte del dia, casi todos los dias.",
+      "pregunta_base_es": "Durante esas dos semanas, perdi'o interes o placer en actividades que normalmente disfruta, como hobbies, salir con gente o su trabajo?",
+      "pregunta_aclaratoria_es": "Diria que el placer desaparecio casi por completo o solo bajo un poco?",
+      "calificador_temporal": {"duracion_minima_dias": 14, "frecuencia_requerida": "casi_diaria"},
+      "criterios_exclusion": [],
+      "transiciones": {
+        "CUMPLE": "DEP_A3",
+        "NO_CUMPLE": "DEP_A3",
+        "MAS_DETALLE": "DEP_A2_ACLARACION",
+        "CONTRADICCION": "DEP_A2_RECONCILIACION"
+      }
+    },
+    {
+      "id": "DEP_A2_ACLARACION",
+      "modulo": "Episodio_Depresivo_Mayor",
+      "criterio_dsm5": "A2 (aclaracion)",
+      "descripcion_clinica": "Aclaracion sobre la magnitud de la perdida de interes.",
+      "pregunta_base_es": "Pensando en cosas como leer, caminar, hablar con familia o cualquier actividad que antes disfrutaba: el interes desaparecio totalmente o solo se atenua?",
+      "pregunta_aclaratoria_es": "Y esto fue durante la mayor parte del dia?",
+      "calificador_temporal": {"duracion_minima_dias": 14, "frecuencia_requerida": "casi_diaria"},
+      "criterios_exclusion": [],
+      "transiciones": {
+        "CUMPLE": "DEP_A3",
+        "NO_CUMPLE": "DEP_A3",
+        "MAS_DETALLE": "DEP_A3",
+        "CONTRADICCION": "DEP_A2_RECONCILIACION"
+      }
+    },
+    {
+      "id": "DEP_A2_RECONCILIACION",
+      "modulo": "Episodio_Depresivo_Mayor",
+      "criterio_dsm5": "A2 (reconciliacion)",
+      "descripcion_clinica": "Reconciliacion cuando el interes reportado contradice evidencia previa.",
+      "pregunta_base_es": "Antes menciono que algo le seguia gustando. Como convive eso con la perdida de interes que describio despues?",
+      "pregunta_aclaratoria_es": "Cual es su lectura global de esas dos semanas?",
+      "calificador_temporal": {"duracion_minima_dias": 14, "frecuencia_requerida": "casi_diaria"},
+      "criterios_exclusion": [],
+      "transiciones": {
+        "CUMPLE": "DEP_A3",
+        "NO_CUMPLE": "DEP_A3",
+        "MAS_DETALLE": "DEP_A2_ACLARACION",
+        "CONTRADICCION": "DEP_A2"
+      }
+    },
+    {
+      "id": "DEP_A3",
+      "modulo": "Episodio_Depresivo_Mayor",
+      "criterio_dsm5": "A3",
+      "descripcion_clinica": "Significativa perdida o aumento de peso sin hacer dieta, o diminution o aumento del apetito.",
+      "pregunta_base_es": "En esas dos semanas, noto cambios en su apetito o en su peso, aunque no estuviera a dieta?",
+      "pregunta_aclaratoria_es": "Aumento, disminucion, o ambos en dias diferentes?",
+      "calificador_temporal": {"duracion_minima_dias": 14, "frecuencia_requerida": "casi_diaria"},
+      "criterios_exclusion": ["cambios_explicados_por_otra_causa_medica"],
+      "transiciones": {
+        "CUMPLE": "DEP_SINTESIS",
+        "NO_CUMPLE": "DEP_SINTESIS",
+        "MAS_DETALLE": "DEP_A3_ACLARACION",
+        "CONTRADICCION": "DEP_A3_RECONCILIACION"
+      }
+    },
+    {
+      "id": "DEP_A3_ACLARACION",
+      "modulo": "Episodio_Depresivo_Mayor",
+      "criterio_dsm5": "A3 (aclaracion)",
+      "descripcion_clinica": "Aclaracion sobre magnitud de cambio de apetito o peso.",
+      "pregunta_base_es": "Cuanto cambio aproximadamente su peso en esas dos semanas, si puede estimarlo?",
+      "pregunta_aclaratoria_es": "Y el apetito fue mas bien disminuido o aumentado?",
+      "calificador_temporal": {"duracion_minima_dias": 14, "frecuencia_requerida": "casi_diaria"},
+      "criterios_exclusion": [],
+      "transiciones": {
+        "CUMPLE": "DEP_SINTESIS",
+        "NO_CUMPLE": "DEP_SINTESIS",
+        "MAS_DETALLE": "DEP_SINTESIS",
+        "CONTRADICCION": "DEP_A3"
+      }
+    },
+    {
+      "id": "DEP_A3_RECONCILIACION",
+      "modulo": "Episodio_Depresivo_Mayor",
+      "criterio_dsm5": "A3 (reconciliacion)",
+      "descripcion_clinica": "Reconciliacion cuando los cambios de apetito/peso contradicen evidencia previa.",
+      "pregunta_base_es": "Menciono antes que el apetito estaba normal. Como lo reconciliamos con lo que comenta ahora?",
+      "pregunta_aclaratoria_es": "Cual de las dos descripciones refleja mejor las dos semanas completas?",
+      "calificador_temporal": {"duracion_minima_dias": 14, "frecuencia_requerida": "casi_diaria"},
+      "criterios_exclusion": [],
+      "transiciones": {
+        "CUMPLE": "DEP_SINTESIS",
+        "NO_CUMPLE": "DEP_SINTESIS",
+        "MAS_DETALLE": "DEP_A3_ACLARACION",
+        "CONTRADICCION": "DEP_A3"
+      }
+    },
+    {
+      "id": "DEP_SINTESIS",
+      "modulo": "Episodio_Depresivo_Mayor",
+      "criterio_dsm5": "SINTESIS",
+      "descripcion_clinica": "Nodo de sintesis: evalua los criterios A1-A9 restantes contra la evidencia acumulada y emite un diagnostico preliminar.",
+      "pregunta_base_es": "Para terminar: siente que estas dos semanas lo han afectado de manera importante en su vida diaria, sus estudios o su trabajo?",
+      "pregunta_aclaratoria_es": "Como describirias el nivel de affectacion: ligera, moderada o severa?",
+      "calificador_temporal": {"duracion_minima_dias": 0, "frecuencia_requerida": "global"},
+      "criterios_exclusion": [],
+      "transiciones": {
+        "CUMPLE": "FIN",
+        "NO_CUMPLE": "FIN",
+        "MAS_DETALLE": "FIN",
+        "CONTRADICCION": "FIN"
+      }
+    }
+  ]
+}

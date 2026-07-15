@@ -1,4 +1,4 @@
-"""Cargador y validador de integridad del grafo de conocimiento."""
+"""Cargador y validador del grafo de conocimiento."""
 
 from __future__ import annotations
 
@@ -16,6 +16,13 @@ class IntegrityError(ValueError):
 SENTINEL_FIN = "FIN"
 
 
+# Alias CLI -> nombre interno del modulo (campo `modulo` de cada nodo).
+ALIAS_MODULO: dict[str, str] = {
+    "depresion": "Episodio_Depresivo_Mayor",
+    "tag": "Trastorno_Ansiedad_Generalizada",
+}
+
+
 class GrafoConocimiento:
     """Estructura inmutable de nodos con validacion referencial."""
 
@@ -29,11 +36,6 @@ class GrafoConocimiento:
 
     @classmethod
     def desde_json(cls, ruta: Path) -> "GrafoConocimiento":
-        """Carga y valida un grafo desde un archivo JSON.
-
-        Formato esperado:
-        {"modulo": "...", "nodos": [ {<NodoConocimiento>}, ... ]}
-        """
         ruta = Path(ruta)
         if not ruta.exists():
             msg = f"Archivo de grafo no encontrado: {ruta}"
@@ -51,8 +53,16 @@ class GrafoConocimiento:
 
     @classmethod
     def desde_modulo(cls, modulo: str) -> "GrafoConocimiento":
-        """Carga el grafo pre-empaquetado de un modulo built-in."""
+        """Carga el grafo pre-empaquetado de un modulo built-in.
+
+        Acepta el alias CLI ("depresion", "tag") o el nombre interno del modulo.
+        """
         ruta = Path(__file__).parent / "datos" / f"{modulo}.json"
+        if not ruta.exists():
+            ruta = Path(__file__).parent / "datos" / f"{ALIAS_MODULO.get(modulo, modulo)}.json"
+            if not ruta.exists():
+                msg = f"Modulo desconocido: {modulo!r}. Conocidos: {sorted(ALIAS_MODULO)}"
+                raise ValueError(msg)
         return cls.desde_json(ruta)
 
     # --------------------------------------------------------------------- #
@@ -78,7 +88,6 @@ class GrafoConocimiento:
     # --------------------------------------------------------------------- #
 
     def obtener(self, nodo_id: str) -> NodoConocimiento:
-        """Devuelve el nodo por id. Lanza KeyError si no existe."""
         try:
             return self._nodos[nodo_id]
         except KeyError as exc:
@@ -87,6 +96,18 @@ class GrafoConocimiento:
 
     def ids(self) -> list[str]:
         return list(self._nodos.keys())
+
+    def nodos_de_modulo(self, modulo: str) -> list[NodoConocimiento]:
+        """Devuelve los nodos cuyo campo `modulo` coincide (acepta alias CLI)."""
+        nombre_interno = ALIAS_MODULO.get(modulo, modulo)
+        return [n for n in self._nodos.values() if n.modulo == nombre_interno]
+
+    def primer_nodo_de_modulo(self, modulo: str) -> NodoConocimiento:
+        nodos = self.nodos_de_modulo(modulo)
+        if not nodos:
+            msg = f"Modulo sin nodos: {modulo!r}"
+            raise ValueError(msg)
+        return min(nodos, key=lambda n: n.id)
 
     def __contains__(self, nodo_id: object) -> bool:
         return nodo_id in self._nodos

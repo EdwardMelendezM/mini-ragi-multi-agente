@@ -12,6 +12,7 @@ from pathlib import Path
 import typer
 import yaml
 
+from ._env import cargar_dotenv
 from .agentes.mente_empatica import AgenteMenteEmpatica
 from .agentes.mente_razonable import AgenteMenteRazonable
 from .agentes.navegador import AgenteNavegador
@@ -20,6 +21,11 @@ from .config import cargar_configuracion
 from .grafo import GrafoConocimiento
 from .llm import crear_cliente
 from .orquestador import Orquestador
+
+# Cargar .env al importar el modulo para que los clientes LLM (que leen
+# os.environ directamente) encuentren las API keys. Si ya estan exportadas
+# en el shell, no se pisan (override=False).
+cargar_dotenv()
 
 app = typer.Typer(help="Mini-MAGI: entrevista psiquiatrica guiada multi-agente en espanol.")
 

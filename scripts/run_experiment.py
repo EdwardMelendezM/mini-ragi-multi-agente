@@ -20,6 +20,13 @@ import argparse
 import sys
 from pathlib import Path
 
+# Cargar .env al importar para que las API keys esten disponibles al
+# construir clientes LLM. No pisa vars ya exportadas en el shell.
+sys.path.insert(0, str(Path(__file__).parents[1] / "src"))
+from mini_magi._env import cargar_dotenv  # noqa: E402
+
+cargar_dotenv()
+
 
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(description="Run Mini-MAGI experiment from YAML config")
